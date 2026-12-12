@@ -1,6 +1,6 @@
 # Presentation Outline (10 Slides) — K-POP: BEYOND MUSIC
 
-Matched 1-to-1 with the live interactive Presentation Mode (`/#/present`) inside the website.
+Matched 1-to-1 with the live interactive Presentation Mode (`/#/present`) inside the website, plus a zero-dependency standalone offline fallback (`deliverables/presentation-offline.html` — double-click to run in Chrome or Safari without Wi-Fi).
 Keyboard controls: `ArrowRight` / `Space` (next), `ArrowLeft` (previous), `F` (fullscreen), `N` (speaker notes), `Esc` (exit).
 
 1. **Slide 01 — Opening Question & Title**

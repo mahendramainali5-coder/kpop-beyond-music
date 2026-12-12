@@ -215,9 +215,12 @@ export default function ProductionStudio() {
 
         <figure style={{ margin: 0 }}>
           <img
-            src={`${BASE}assets/images/studio-console.jpg`}
+            src={`${BASE}assets/images/studio-console.webp`}
             alt="Analog and digital mixing console inside a professional recording studio"
+            width={960}
+            height={719}
             loading="lazy"
+            decoding="async"
             style={{
               width: '100%',
               height: 250,

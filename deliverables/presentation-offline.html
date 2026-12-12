@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-POP: BEYOND MUSIC — Offline Presentation Fallback</title>
+  <style>
+    :root {
+      --bg: #080B14;
+      --panel: #0F1424;
+      --blue: #1D64E6;
+      --blue-light: #7BB0FF;
+      --purple: #7C5CFF;
+      --text: #F4F7FF;
+      --silver: #C4CDE4;
+      --border: rgba(184, 194, 220, 0.18);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 20%, rgba(67, 140, 255, 0.16), var(--bg) 68%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI', sans-serif;
+      line-height: 1.55;
+    }
+    .deck {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(16px, 3vw, 34px);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .topbar, .bottombar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: var(--silver);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.4; cursor: default; }
+    .btn-primary { background: var(--blue); border-color: var(--blue); }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(123, 176, 255, 0.4);
+      background: rgba(67, 140, 255, 0.14);
+      color: #BFDBFE;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.9rem, 4.4vw, 3.4rem);
+      line-height: 1.1;
+      margin: 0 0 10px;
+    }
+    .sub {
+      font-size: clamp(1rem, 1.8vw, 1.3rem);
+      color: var(--blue-light);
+      margin: 0 0 22px;
+    }
+    .cards {
+      display: grid;
+      gap: 12px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .card {
+      background: rgba(15, 20, 36, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 20px;
+      font-size: clamp(0.96rem, 1.4vw, 1.12rem);
+    }
+    .notes {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #FDE68A;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .notes.is-open { display: block; }
+    .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+    .dot-btn {
+      min-width: 28px;
+      min-height: 28px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 2px;
+    }
+    .dot-pill {
+      display: block;
+      height: 8px;
+      width: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.28);
+    }
+    .dot-btn[aria-current="step"] .dot-pill {
+      width: 22px;
+      background: #438CFF;
+    }
+    .lab-box {
+      background: rgba(15, 20, 36, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .lab-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .qr-wrap {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      background: rgba(15, 20, 36, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .qr-box {
+      background: #fff;
+      padding: 12px;
+      border-radius: 12px;
+      width: 210px;
+      height: 210px;
+      flex-shrink: 0;
+    }
+    .qr-box svg { width: 100%; height: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <header class="topbar">
+      <span class="mono" id="counter">OFFLINE DECK · SLIDE 1 / 10</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="notesBtn">Notes (N)</button>
+        <button type="button" class="btn" id="fsBtn">Fullscreen (F)</button>
+      </div>
+    </header>
+
+    <main id="stage" style="padding: 20px 0;"></main>
+
+    <footer class="bottombar">
+      <button type="button" class="btn" id="prevBtn">Previous</button>
+      <div class="dots" id="dots" role="navigation" aria-label="Slide selector"></div>
+      <button type="button" class="btn btn-primary" id="nextBtn">Next</button>
+    </footer>
+  </div>
+
+  <script>
+    const QR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 53 53" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h53v53H0z"/><path stroke="#080B14" d="M4 4.5h7m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h4m1 0h4m1 0h2m2 0h1m1 0h7M4 5.5h1m5 0h1m2 0h2m3 0h1m7 0h1m1 0h1m3 0h5m2 0h1m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h1m5 0h1m2 0h2m2 0h2m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h6m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m3 0h2m1 0h2m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m3 0h2m1 0h1m1 0h1m1 0h1m2 0h6m1 0h1m2 0h1m2 0h4m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h1m1 0h3m1 0h1m3 0h2m3 0h7m1 0h2m4 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h2m1 0h1m1 0h2m3 0h2m3 0h2m1 0h3m1 0h2m1 0h2M6 12.5h1m1 0h3m1 0h1m2 0h2m1 0h4m2 0h7m4 0h3m3 0h1m3 0h1m2 0h1M4 13.5h1m1 0h3m8 0h2m3 0h1m2 0h1m2 0h6m3 0h1m1 0h1m7 0h2M5 14.5h2m3 0h1m4 0h1m1 0h1m2 0h2m1 0h2m5 0h2m8 0h2m1 0h2m1 0h3M4 15.5h3m1 0h2m2 0h1m1 0h1m4 0h1m1 0h5m1 0h2m1 0h1m3 0h3m1 0h2m1 0h1m2 0h2M5 16.5h1m1 0h2m1 0h3m1 0h3m9 0h1m1 0h1m2 0h3m1 0h2m5 0h3M4 17.5h1m8 0h3m1 0h4m1 0h1m1 0h1m1 0h1m1 0h3m13 0h5M4 18.5h1m3 0h1m1 0h2m1 0h1m5 0h1m1 0h1m5 0h2m3 0h1m2 0h2m2 0h1m1 0h1m4 0h3M7 19.5h2m4 0h1m1 0h4m1 0h1m1 0h12m2 0h3m3 0h1m1 0h1m3 0h1M4 20.5h3m3 0h2m3 0h1m1 0h1m2 0h1m1 0h2m1 0h2m4 0h1m1 0h2m1 0h3m2 0h5m2 0h1M5 21.5h1m2 0h2m2 0h1m3 0h4m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m13 0h2M4 22.5h5m1 0h2m4 0h1m4 0h1m1 0h1m2 0h2m5 0h2m2 0h1m1 0h2m2 0h2m1 0h3M6 23.5h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m4 0h1m2 0h1m2 0h1m2 0h3m1 0h4m1 0h2m2 0h2M5 24.5h1m1 0h6m2 0h2m1 0h2m4 0h6m1 0h2m2 0h4m1 0h6m1 0h1M4 25.5h3m1 0h1m3 0h1m4 0h1m1 0h1m3 0h2m3 0h3m1 0h1m1 0h1m5 0h1m3 0h1m1 0h3M4 26.5h5m1 0h1m1 0h1m1 0h2m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h2m1 0h2M4 27.5h1m1 0h3m3 0h2m1 0h2m4 0h1m2 0h1m3 0h3m2 0h2m3 0h3m3 0h1m3 0h1M5 28.5h1m1 0h6m1 0h2m1 0h1m2 0h3m1 0h5m1 0h1m3 0h1m1 0h2m2 0h5M4 29.5h2m1 0h1m3 0h1m1 0h1m2 0h3m7 0h2m1 0h1m4 0h1m2 0h1m3 0h2m3 0h3M4 30.5h1m1 0h1m1 0h1m1 0h1m2 0h5m4 0h6m2 0h3m3 0h1m1 0h3m1 0h4m1 0h2M4 31.5h3m2 0h1m1 0h2m4 0h1m3 0h3m1 0h1m2 0h3m3 0h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h2M4 32.5h1m2 0h2m1 0h2m1 0h1m2 0h3m2 0h2m1 0h1m2 0h2m4 0h5m4 0h2m3 0h1M8 33.5h2m1 0h4m2 0h1m2 0h1m1 0h1m5 0h1m1 0h1m8 0h1m1 0h1m4 0h3M6 34.5h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h2m1 0h1m3 0h4m2 0h1m1 0h2m1 0h5M4 35.5h1m2 0h1m3 0h2m1 0h1m3 0h2m2 0h1m2 0h2m1 0h1m1 0h1m3 0h1m1 0h2m2 0h3m4 0h2M8 36.5h3m2 0h5m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h4m3 0h2m3 0h1M4 37.5h3m1 0h2m1 0h1m1 0h2m4 0h1m2 0h2m1 0h3m1 0h3m1 0h3m4 0h1m1 0h1m4 0h2M8 38.5h1m1 0h1m4 0h1m1 0h2m3 0h1m1 0h1m8 0h1m5 0h6m1 0h3M5 39.5h4m2 0h1m1 0h1m2 0h1m3 0h1m1 0h1m3 0h1m2 0h2m1 0h5m3 0h3m1 0h1M4 40.5h1m2 0h2m1 0h6m2 0h11m1 0h1m3 0h3m1 0h1m1 0h6m1 0h1M12 41.5h1m1 0h3m2 0h1m1 0h1m1 0h2m3 0h3m1 0h2m1 0h1m3 0h2m3 0h2m1 0h2M4 42.5h7m2 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3m2 0h1m1 0h1m3 0h2m1 0h1m1 0h1m2 0h2M4 43.5h1m5 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h2m3 0h1m4 0h1m1 0h3m2 0h1m3 0h1M4 44.5h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h4m1 0h5m3 0h1m1 0h3m2 0h6m2 0h2M4 45.5h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m4 0h1m4 0h3m1 0h2m3 0h1M4 46.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h3m1 0h1m1 0h6m3 0h1m1 0h1m3 0h3m1 0h2m1 0h1m1 0h1M4 47.5h1m5 0h1m9 0h7m1 0h2m3 0h1m1 0h1m2 0h1m2 0h1m2 0h1m2 0h1M4 48.5h7m4 0h2m4 0h2m4 0h2m1 0h2m1 0h3m4 0h2m1 0h1m3 0h2"/></svg>`;
+
+    const SLIDES = [
+      {
+        eyebrow: 'Slide 01 · Opening Question (Offline Fallback)',
+        title: 'K-POP: BEYOND MUSIC',
+        sub: 'How South Korea Turned Music into Global Cultural Power',
+        bullets: [
+          'Student: Mainali Utsab (ID: 2530108) · Ulsan College · Korean Culture (2026)',
+          'Central Question: “Is K-pop simply a form of entertainment, or has it become a powerful instrument of South Korea’s global cultural influence?”',
+        ],
+        note: 'Introduce yourself clearly and pose the central research question.',
+      },
+      {
+        eyebrow: 'Slide 02 · Central Thesis',
+        title: 'Cultural Exchange Alongside Structural Tensions',
+        sub: 'Thesis Statement & Analytical Framework',
+        bullets: [
+          '“K-pop has become an influential medium of South Korean cultural exchange through its combination of music, digital technology, international fandom and organised entertainment production.”',
+          '“However, its global success must also be evaluated alongside commercialisation, artist welfare and cultural pressures.”',
+        ],
+        note: 'Emphasize balanced academic framing rather than blind fan praise.',
+      },
+      {
+        eyebrow: 'Slide 03 · Historical Evolution',
+        title: 'From 1992 Broadcast Rupture to 5th-Gen Hybridity',
+        sub: 'Generational boundaries are informal and vary by source (Lie, 2019)',
+        bullets: [
+          'Pre-1992: Trot, shinminyo, ballads, and broadcast-centered pop.',
+          '1992: Seo Taiji and Boys (“Nan Arayo”) brings hip-hop rhythm and youth autonomy.',
+          '1st–2nd Gen (1996–2012): Trainee idol system (H.O.T., BoA) → YouTube & Hallyu 2.0 (SNSD, PSY).',
+          '3rd–5th Gen (2013–2026): Global stadiums (BTS, BLACKPINK) and short-form video culture (NewJeans, ILLIT).',
+        ],
+        note: 'Highlight 1992 and Hallyu 2.0 (YouTube) as the two biggest structural shifts.',
+      },
+      {
+        eyebrow: 'Slide 04 · Science of Pop Production',
+        title: 'Why Pop Arrangements Travel Across Languages',
+        sub: 'Distinguishing Established Evidence from Interpretation',
+        bullets: [
+          'Established Evidence: Steady pulses guide sensorimotor synchronization (Repp & Su, 2013); fast tempo + common melodic contour + distinctive interval leaps aid earworm recall (Jakubowski et al., 2017).',
+          'Established Evidence (General): Synchronous movement fosters group cooperation (Wiltermuth & Heath, 2009).',
+          'Interpretation: Multilingual hooks and point choreography travel across short-form platforms without Korean fluency.',
+        ],
+        note: 'Note explicitly that no speculative dopamine or brain-hack claims are made.',
+      },
+      {
+        eyebrow: 'Slide 05 · Offline Web Audio Lab Demo',
+        title: 'Original 118 BPM Pop Arrangement (Zero Copyrighted Samples)',
+        sub: 'Live Web Audio Synthesis Works 100% Offline',
+        isLab: true,
+        note: 'Click Play Demo and build layers 1 → 4 live in class even without classroom Wi-Fi.',
+      },
+      {
+        eyebrow: 'Slide 06 · Verified Statistical Evidence',
+        title: 'Economic Scale & Global Audience Data',
+        sub: 'With Explicit Methodological Boundaries',
+        bullets: [
+          'MCST (2024): Total Korean music industry sales 13.30T KRW; exports $1.801B (#2 behind Video Games at $8.503B).',
+          'IFPI (2023–2025): South Korea ranked #7 globally inside a $31.7B recorded music market (69.6% streaming).',
+          'Korea Foundation (2023): 225M Hallyu fan memberships across 119 countries (1,748 clubs; ~68% K-pop).',
+          'Caveat: MCST covers the entire Korean music sector, not K-pop alone.',
+        ],
+        note: 'Mention video game exports ($8.50B) to show balanced economic context.',
+      },
+      {
+        eyebrow: 'Slide 07 · Cultural Exchange & Nepal–Korea Ties',
+        title: 'Language, Everyday Culture & Bilateral Connections',
+        sub: '2026 MCST/KOFICE Overseas Survey (n = 27,400 across 30 countries)',
+        bullets: [
+          'K-pop ranked #1 first association with South Korea for the 9th straight year (17.5%).',
+          'Korean language learning logged the highest monthly engagement (23.8 hours/month; US$29.3 spend).',
+          'South Korea & Nepal: Youth pop-culture curiosity complements structured EPS-TOPIK Korean study and university mobility at Ulsan College.',
+        ],
+        note: 'Connect briefly to your genuine perspective as a Nepalese student in Ulsan.',
+      },
+      {
+        eyebrow: 'Slide 08 · Critical Analysis',
+        title: 'Behind the Spotlight: Labor, Standards & Fandom',
+        sub: 'Evaluating Success Alongside Human & Cultural Costs',
+        bullets: [
+          'Idol Training & Labor: Multi-year trainee debt/hours and contractual asymmetries (Kang, 2014; Kim, 2020).',
+          'Commercialization: Collectible album packaging drives waste and consumer excess.',
+          'Pushback Data: 37.5% of 2026 KOFICE respondents agreed with negative Hallyu perceptions (+6.8 pp since 2021).',
+        ],
+        note: 'Keep the tone analytical and respectful—focus on structural systems.',
+      },
+      {
+        eyebrow: 'Slide 09 · Counterarguments, Limitations & Conclusion',
+        title: 'Beyond Entertainment—With Clear Boundaries',
+        sub: 'Answering the Central Research Question',
+        bullets: [
+          'Limits: KOFICE samples only existing Hallyu experiencers; inbound tourism rebound (20M+ by Nov 2026) reflects COVID reopening too—correlation ≠ causation.',
+          'Conclusion: K-pop is a real engine of cultural exchange and economic visibility, yet durable influence requires fairer artist welfare and sustainability.',
+        ],
+        note: 'Deliver a clear, direct final answer to the central research question.',
+      },
+      {
+        eyebrow: 'Slide 10 · Live Exhibition QR & Key References',
+        title: 'Scan to Explore the Full Online Exhibition',
+        sub: 'https://mahendramainali5-coder.github.io/kpop-beyond-music/',
+        isQr: true,
+        note: 'Invite the professor to scan the QR code or inspect the printed APA 7 bibliography.',
+      },
+    ];
+
+    let idx = 0;
+    let showNotes = false;
+
+    // Minimal self-contained Web Audio API 118 BPM beat engine for offline Slide 5 demo
+    let ctx = null, timer = null, step = 0, playing = false, stageLevel = 4;
+    const bassFreqs = [130.81,0,130.81,0, 164.81,0,146.83,0, 110,0,110,0, 146.83,0,196,0];
+    const melFreqs  = [523.25,0,659.25,0, 783.99,659.25,587.33,0, 440,0,523.25,0, 587.33,659.25,523.25,0];
+    function playStep(s, t) {
+      if (s % 4 === 0 || s === 14) {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.setValueAtTime(145, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.13);
+        g.gain.setValueAtTime(0.6, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.23);
+      }
+      if (stageLevel >= 2 && (s === 4 || s === 12)) {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(210, t); o.frequency.exponentialRampToValueAtTime(95, t + 0.1);
+        g.gain.setValueAtTime(0.35, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.13);
+      }
+      if (stageLevel >= 3 && bassFreqs[s]) {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(bassFreqs[s], t);
+        g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.2);
+      }
+      if (stageLevel >= 4 && melFreqs[s]) {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(melFreqs[s], t);
+        g.gain.setValueAtTime(0.22, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.21);
+      }
+    }
+    function stopAudio() {
+      playing = false;
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+    function startAudio() {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      if (playing) return;
+      playing = true; step = 0;
+      timer = setInterval(() => {
+        playStep(step, ctx.currentTime + 0.02);
+        step = (step + 1) % 16;
+      }, (60 / 118 / 4) * 1000);
+    }
+
+    function render() {
+      const s = SLIDES[idx];
+      document.getElementById('counter').textContent = `OFFLINE DECK · SLIDE ${idx + 1} / ${SLIDES.length}`;
+      document.getElementById('prevBtn').disabled = idx === 0;
+      document.getElementById('nextBtn').disabled = idx === SLIDES.length - 1;
+
+      let body = `<span class="badge">${s.eyebrow}</span><h1>${s.title}</h1><p class="sub">${s.sub}</p>`;
+      if (s.bullets) {
+        body += `<ul class="cards">${s.bullets.map(b => `<li class="card">${b}</li>`).join('')}</ul>`;
+      }
+      if (s.isLab) {
+        body += `<div class="lab-box">
+          <div class="mono">ORIGINAL EDUCATIONAL ARRANGEMENT · 118 BPM · OFFLINE WEB AUDIO</div>
+          <div class="lab-controls">
+            <button type="button" class="btn btn-primary" id="labToggle">${playing ? 'Stop Audio' : 'Play Offline Demo'}</button>
+            <button type="button" class="btn" data-lvl="1">1. Kick</button>
+            <button type="button" class="btn" data-lvl="2">2. + Snare</button>
+            <button type="button" class="btn" data-lvl="3">3. + Bass</button>
+            <button type="button" class="btn" data-lvl="4">4. + Melodic Hook</button>
+          </div>
+        </div>`;
+      }
+      if (s.isQr) {
+        body += `<div class="qr-wrap">
+          <div class="qr-box">${QR_SVG}</div>
+          <div>
+            <h2 style="margin:0 0 8px">Scan to Explore the Interactive Research Exhibition</h2>
+            <p class="mono" style="color:#93C5FD;margin:0 0 10px">https://mahendramainali5-coder.github.io/kpop-beyond-music/</p>
+            <p style="margin:0;color:var(--silver);font-size:0.94rem">Key Sources: MCST (2026), MCST &amp; KOFICE (2026), IFPI (2026), Korea Foundation (2024), Lie (2019), Jin (2016), Kang (2014), Jakubowski et al. (2017), Repp &amp; Su (2013).</p>
+          </div>
+        </div>`;
+      }
+      body += `<div class="notes ${showNotes ? 'is-open' : ''}"><strong>Speaker Cue:</strong> ${s.note}</div>`;
+      document.getElementById('stage').innerHTML = body;
+
+      if (s.isLab) {
+        document.getElementById('labToggle').onclick = () => { playing ? stopAudio() : startAudio(); render(); };
+        document.querySelectorAll('[data-lvl]').forEach(btn => {
+          btn.onclick = () => { stageLevel = Number(btn.dataset.lvl); if (!playing) startAudio(); render(); };
+        });
+      }
+
+      document.getElementById('dots').innerHTML = SLIDES.map((_, i) =>
+        `<button type="button" class="dot-btn" aria-label="Slide ${i + 1}" ${i === idx ? 'aria-current="step"' : ''} onclick="go(${i})"><span class="dot-pill"></span></button>`
+      ).join('');
+    }
+    window.go = (i) => { if (idx !== i) { stopAudio(); idx = i; render(); } };
+    document.getElementById('prevBtn').onclick = () => { if (idx > 0) { stopAudio(); idx--; render(); } };
+    document.getElementById('nextBtn').onclick = () => { if (idx < SLIDES.length - 1) { stopAudio(); idx++; render(); } };
+    document.getElementById('notesBtn').onclick = () => { showNotes = !showNotes; render(); };
+    document.getElementById('fsBtn').onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || (e.key === ' ' && e.target.tagName !== 'BUTTON')) { e.preventDefault(); if (idx < SLIDES.length - 1) { stopAudio(); idx++; render(); } }
+      else if (e.key === 'ArrowLeft') { if (idx > 0) { stopAudio(); idx--; render(); } }
+      else if (e.key === 'n' || e.key === 'N') { showNotes = !showNotes; render(); }
+      else if (e.key === 'f' || e.key === 'F') { document.getElementById('fsBtn').click(); }
+    });
+    render();
+  </script>
+</body>
+</html>

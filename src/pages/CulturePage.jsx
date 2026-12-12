@@ -143,9 +143,12 @@ export default function CulturePage() {
             <div style={{ display: 'grid', gap: 14 }}>
               <figure style={{ margin: 0 }}>
                 <img
-                  src={`${BASE}assets/images/kathmandu.jpg`}
+                  src={`${BASE}assets/images/kathmandu.webp`}
                   alt="Historic temple architecture in Kathmandu Durbar Square, Nepal"
+                  width={960}
+                  height={676}
                   loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', height: 185, objectFit: 'cover', borderRadius: 12 }}
                 />
                 <figcaption style={{ fontSize: '0.73rem', color: 'var(--text-muted)', marginTop: 6 }}>
@@ -154,9 +157,12 @@ export default function CulturePage() {
               </figure>
               <figure style={{ margin: 0 }}>
                 <img
-                  src={`${BASE}assets/images/ulsan.jpg`}
+                  src={`${BASE}assets/images/ulsan.webp`}
                   alt="Coastal scenery in Ulju-gun, Ulsan, South Korea"
+                  width={960}
+                  height={640}
                   loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', height: 185, objectFit: 'cover', borderRadius: 12 }}
                 />
                 <figcaption style={{ fontSize: '0.73rem', color: 'var(--text-muted)', marginTop: 6 }}>

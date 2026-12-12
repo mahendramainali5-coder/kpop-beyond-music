@@ -8,7 +8,9 @@ const SCENES = [
     id: 1,
     years: '1992 — SEOUL',
     headline: 'A Three-Minute Broadcast Rupture',
-    image: `${BASE}assets/images/seoul-skyline.jpg`,
+    image: `${BASE}assets/images/seoul-skyline.webp`,
+    w: 960,
+    h: 640,
     imageAlt: 'Night skyline of Seoul viewed from Namsan Mountain',
     credit: 'Matt Kieffer (CC BY-SA 2.0)',
     enCaption:
@@ -21,7 +23,9 @@ const SCENES = [
     id: 2,
     years: '1996–2009 — SYSTEM & SCREEN',
     headline: 'From Domestic Agencies to Hallyu 2.0',
-    image: `${BASE}assets/images/hongdae-night.jpg`,
+    image: `${BASE}assets/images/hongdae-night.webp`,
+    w: 960,
+    h: 541,
     imageAlt: 'Hongdae youth and music district at night in Seoul',
     credit: 'Ken Eckert (CC BY-SA 4.0)',
     enCaption:
@@ -34,7 +38,9 @@ const SCENES = [
     id: 3,
     years: '2012–2023 — GLOBAL SCALE',
     headline: '225 Million Hallyu Community Members',
-    image: `${BASE}assets/images/concert-worldfest.jpg`,
+    image: `${BASE}assets/images/concert-worldfest.webp`,
+    w: 960,
+    h: 601,
     imageAlt: 'Global fans and performers at the 2013 K-POP World Festival in Changwon',
     credit: 'Korea.net / Jeon Han (CC BY-SA 2.0)',
     enCaption:
@@ -47,7 +53,9 @@ const SCENES = [
     id: 4,
     years: '2020–2025 — ECONOMIC ENGINE',
     headline: 'A US$1.80 Billion Music Export Sector',
-    image: `${BASE}assets/images/concert-ive.jpg`,
+    image: `${BASE}assets/images/concert-ive.webp`,
+    w: 960,
+    h: 572,
     imageAlt: 'IVE performing live at the 2023 World Scout Jamboree K-POP Super Live Concert',
     credit: 'Korea.net / KOCIS (CC BY-SA 2.0)',
     enCaption:
@@ -60,7 +68,9 @@ const SCENES = [
     id: 5,
     years: 'BEYOND KOREA — EXCHANGE',
     headline: 'Language, Food, Tourism & Nepal–Korea Ties',
-    image: `${BASE}assets/images/kathmandu.jpg`,
+    image: `${BASE}assets/images/kathmandu.webp`,
+    w: 960,
+    h: 676,
     imageAlt: 'Historic pagoda architecture at Kathmandu Durbar Square, Nepal',
     credit: 'Vyacheslav Argenberg (CC BY 4.0)',
     enCaption:
@@ -73,7 +83,9 @@ const SCENES = [
     id: 6,
     years: 'CRITICAL BALANCE',
     headline: 'Looking Behind the Spotlight',
-    image: `${BASE}assets/images/gyeongbokgung.jpg`,
+    image: `${BASE}assets/images/gyeongbokgung.webp`,
+    w: 960,
+    h: 640,
     imageAlt: 'Gyeonghoeru Royal Banquet Hall at Gyeongbokgung Palace, Seoul',
     credit: 'Frank Schulenburg (CC BY-SA 4.0)',
     enCaption:
@@ -142,7 +154,10 @@ export default function DocumentaryIntro() {
         <img
           src={scene.image}
           alt={scene.imageAlt}
+          width={scene.w}
+          height={scene.h}
           loading="lazy"
+          decoding="async"
           style={{
             position: 'absolute',
             inset: 0,
@@ -215,7 +230,7 @@ export default function DocumentaryIntro() {
             disabled={sceneIdx === 0}
             aria-label="Previous documentary scene"
           >
-            <SkipBack size={14} /> Prev
+            <SkipBack size={14} /> Previous
           </button>
           <button
             type="button"
@@ -239,7 +254,7 @@ export default function DocumentaryIntro() {
           </button>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }} role="tablist" aria-label="Documentary scenes">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }} role="tablist" aria-label="Documentary scenes">
           {SCENES.map((s, idx) => (
             <button
               key={s.id}
@@ -252,15 +267,29 @@ export default function DocumentaryIntro() {
                 setPlaying(false);
               }}
               style={{
-                width: idx === sceneIdx ? 28 : 10,
-                height: 10,
-                borderRadius: 999,
+                minWidth: 28,
+                minHeight: 28,
+                padding: '0 4px',
                 border: 'none',
+                background: 'transparent',
                 cursor: 'pointer',
-                background: idx === sceneIdx ? 'var(--accent-blue)' : 'rgba(255,255,255,0.22)',
-                transition: 'width 0.25s ease, background-color 0.25s ease',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
               }}
-            />
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  display: 'block',
+                  width: idx === sceneIdx ? 24 : 8,
+                  height: 8,
+                  borderRadius: 999,
+                  background: idx === sceneIdx ? 'var(--accent-blue)' : 'rgba(255,255,255,0.28)',
+                  transition: 'width 0.25s ease, background-color 0.25s ease',
+                }}
+              />
+            </button>
           ))}
         </div>
 

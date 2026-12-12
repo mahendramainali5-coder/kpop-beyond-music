@@ -324,7 +324,7 @@ export default function PresentationPage() {
           <ChevronLeft size={17} /> Previous
         </button>
 
-        <div style={{ display: 'flex', gap: 6 }}>
+        <div style={{ display: 'flex', gap: 4 }}>
           {SLIDES.map((s, i) => (
             <button
               key={s.id}
@@ -332,14 +332,28 @@ export default function PresentationPage() {
               aria-label={`Go to slide ${i + 1}`}
               onClick={() => setSlideIdx(i)}
               style={{
-                width: i === slideIdx ? 24 : 9,
-                height: 9,
-                borderRadius: 999,
+                minWidth: 28,
+                minHeight: 28,
+                padding: '0 3px',
                 border: 'none',
+                background: 'transparent',
                 cursor: 'pointer',
-                background: i === slideIdx ? 'var(--accent-blue)' : 'rgba(255,255,255,0.2)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
               }}
-            />
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  display: 'block',
+                  width: i === slideIdx ? 22 : 8,
+                  height: 8,
+                  borderRadius: 999,
+                  background: i === slideIdx ? 'var(--accent-blue)' : 'rgba(255,255,255,0.28)',
+                }}
+              />
+            </button>
           ))}
         </div>
 

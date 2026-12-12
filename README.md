@@ -38,7 +38,7 @@ An interactive digital research exhibition and academic project for **Korean Cul
 
 ```text
 ├── .github/workflows/deploy.yml   # Automated GitHub Pages build & deploy
-├── deliverables/                  # Essay (MD/HTML/PDF), A4 covers, QR SVG/PNG, slides, script, Q&A, QA report
+├── deliverables/                  # Essay (MD/HTML/PDF), A4 covers, QR SVG/PNG, slides, offline deck, script, Q&A, QA report
 ├── public/
 │   ├── assets/images/             # 12 verified CC/PD Wikimedia Commons photographs + CREDITS.md
 │   ├── data/                      # Verified JSON & downloadable CSV datasets + world-110m.json

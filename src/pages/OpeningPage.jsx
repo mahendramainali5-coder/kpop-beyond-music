@@ -27,7 +27,13 @@ export default function OpeningPage() {
         }}
       >
         <img
-          src={`${BASE}assets/images/concert-ive.jpg`}
+          src={`${BASE}assets/images/concert-ive.webp`}
+          srcSet={`${BASE}assets/images/concert-ive-640.webp 640w, ${BASE}assets/images/concert-ive.webp 960w`}
+          sizes="100vw"
+          width={960}
+          height={572}
+          fetchPriority="high"
+          decoding="async"
           alt="K-pop live concert stage with audience lights in South Korea"
           style={{
             position: 'absolute',
@@ -35,7 +41,7 @@ export default function OpeningPage() {
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            opacity: 0.22,
+            opacity: 0.24,
             filter: 'saturate(0.9) contrast(1.05)',
           }}
         />
@@ -109,13 +115,35 @@ export default function OpeningPage() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: 8,
-              color: 'var(--text-muted)',
-              fontSize: '0.84rem',
+              color: 'var(--text-silver)',
+              fontSize: '0.86rem',
               textDecoration: 'none',
             }}
           >
-            <ChevronDown size={16} /> Scroll to Central Research Question & Documentary Prelude
+            <ChevronDown size={16} /> Scroll to Central Research Question &amp; Documentary Prelude
           </a>
+
+          <div
+            style={{
+              marginTop: 28,
+              paddingTop: 18,
+              borderTop: '1px solid var(--border-subtle)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '10px 26px',
+              fontSize: '0.8rem',
+              color: 'var(--text-muted)',
+              fontFamily: 'var(--font-mono)',
+            }}
+          >
+            <span>10 EXHIBITION CHAPTERS</span>
+            <span>·</span>
+            <span>5 VERIFIED DATASETS (MCST / IFPI / KF / KOFICE)</span>
+            <span>·</span>
+            <span>20 CROSSREF-VERIFIED DOIs</span>
+            <span>·</span>
+            <span>WEB AUDIO LAB</span>
+          </div>
         </div>
       </section>
 

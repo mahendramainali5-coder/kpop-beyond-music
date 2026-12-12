@@ -7,6 +7,8 @@
   --bg-glass-strong: rgba(8, 11, 20, 0.92);
 
   --accent-blue: #438CFF;
+  --accent-blue-btn: #1D64E6;
+  --accent-blue-btn-hover: #1752C2;
   --accent-blue-soft: rgba(67, 140, 255, 0.16);
   --accent-purple: #7C5CFF;
   --accent-purple-soft: rgba(124, 92, 255, 0.16);
@@ -15,18 +17,18 @@
   --accent-rose: #FB7185;
 
   --text-white: #F4F7FF;
-  --text-silver: #B8C2DC;
-  --text-muted: #8894B4;
+  --text-silver: #C4CDE4;
+  --text-muted: #9AA6C4;
 
-  --border-subtle: rgba(184, 194, 220, 0.14);
-  --border-strong: rgba(67, 140, 255, 0.38);
+  --border-subtle: rgba(184, 194, 220, 0.15);
+  --border-strong: rgba(67, 140, 255, 0.42);
 
   /* Dynamic Player Aura (updated via JS) */
   --player-aura: #438CFF;
 
   /* Typography */
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-sans: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Spacing & Layout */

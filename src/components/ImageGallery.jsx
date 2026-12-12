@@ -5,7 +5,9 @@ const BASE = import.meta.env.BASE_URL;
 
 export const GALLERY_ITEMS = [
   {
-    file: 'concert-ive.jpg',
+    file: 'concert-ive.webp',
+    w: 960,
+    h: 572,
     title: '2023 World Scout Jamboree K-POP Super Live Concert',
     credit: 'Korea.net / KOCIS',
     license: 'CC BY-SA 2.0',
@@ -13,7 +15,9 @@ export const GALLERY_ITEMS = [
     alt: 'K-pop girl group IVE performing under blue stage lighting before a large crowd',
   },
   {
-    file: 'concert-worldfest.jpg',
+    file: 'concert-worldfest.webp',
+    w: 960,
+    h: 601,
     title: 'K-POP World Festival in Changwon',
     credit: 'Korea.net / Jeon Han',
     license: 'CC BY-SA 2.0',
@@ -21,7 +25,9 @@ export const GALLERY_ITEMS = [
     alt: 'Performers on an illuminated outdoor concert stage during the Korea K-POP World Festival',
   },
   {
-    file: 'concert-salefesta.jpg',
+    file: 'concert-salefesta.webp',
+    w: 960,
+    h: 494,
     title: 'Korea Sale Festa Opening K-pop Concert',
     credit: 'Republic of Korea',
     license: 'CC BY-SA 2.0',
@@ -29,7 +35,9 @@ export const GALLERY_ITEMS = [
     alt: 'Audience gathered at a public K-pop festival stage in Seoul',
   },
   {
-    file: 'seoul-skyline.jpg',
+    file: 'seoul-skyline.webp',
+    w: 960,
+    h: 640,
     title: 'Seoul Skyline at Night from Namsan Mountain',
     credit: 'Matt Kieffer',
     license: 'CC BY-SA 2.0',
@@ -37,7 +45,9 @@ export const GALLERY_ITEMS = [
     alt: 'Illuminated Seoul cityscape seen from Namsan Mountain at night',
   },
   {
-    file: 'hongdae-night.jpg',
+    file: 'hongdae-night.webp',
+    w: 960,
+    h: 541,
     title: 'Hongdae District at Night, Seoul',
     credit: 'Ken Eckert',
     license: 'CC BY-SA 4.0',
@@ -45,7 +55,9 @@ export const GALLERY_ITEMS = [
     alt: 'Crowded pedestrian street in Seoul’s Hongdae youth music and busking district at night',
   },
   {
-    file: 'gyeongbokgung.jpg',
+    file: 'gyeongbokgung.webp',
+    w: 960,
+    h: 640,
     title: 'Gyeonghoeru Pavilion at Gyeongbokgung Palace',
     credit: 'Frank Schulenburg',
     license: 'CC BY-SA 4.0',
@@ -53,7 +65,9 @@ export const GALLERY_ITEMS = [
     alt: 'Traditional Joseon-era Gyeonghoeru royal banquet pavilion reflected in calm water in Seoul',
   },
   {
-    file: 'hanbok.jpg',
+    file: 'hanbok.webp',
+    w: 960,
+    h: 640,
     title: 'Traditional Korean Hanbok Attire',
     credit: 'Vanvelthem Cédric',
     license: 'CC BY-SA 4.0',
@@ -61,7 +75,9 @@ export const GALLERY_ITEMS = [
     alt: 'Visitors wearing brightly colored traditional Korean hanbok attire',
   },
   {
-    file: 'bibimbap.jpg',
+    file: 'bibimbap.webp',
+    w: 960,
+    h: 640,
     title: 'Korean Bibimbap (K-Food)',
     credit: 'Peachyeung316',
     license: 'CC BY-SA 4.0',
@@ -69,7 +85,9 @@ export const GALLERY_ITEMS = [
     alt: 'Stone bowl Korean bibimbap served with seasoned vegetables and gochujang',
   },
   {
-    file: 'hangul-hunmin.jpg',
+    file: 'hangul-hunmin.webp',
+    w: 960,
+    h: 720,
     title: 'Hunminjeongeum Haerye (1446 Hangul Proclamation)',
     credit: 'Kbarends (Historical Scan)',
     license: 'Public Domain',
@@ -77,7 +95,9 @@ export const GALLERY_ITEMS = [
     alt: 'Historical page of the 1446 Hunminjeongeum Haerye manuscript explaining the Korean alphabet',
   },
   {
-    file: 'ulsan.jpg',
+    file: 'ulsan.webp',
+    w: 960,
+    h: 640,
     title: 'Ulju-gun, Ulsan, South Korea',
     credit: 'Hoil Ryu (Unsplash / Commons)',
     license: 'CC0 (Public Domain)',
@@ -85,7 +105,9 @@ export const GALLERY_ITEMS = [
     alt: 'Coastal landscape in Ulju-gun, Ulsan, home city of Ulsan College',
   },
   {
-    file: 'kathmandu.jpg',
+    file: 'kathmandu.webp',
+    w: 960,
+    h: 676,
     title: 'Kathmandu Durbar Square, Nepal',
     credit: 'Vyacheslav Argenberg',
     license: 'CC BY 4.0',
@@ -93,7 +115,9 @@ export const GALLERY_ITEMS = [
     alt: 'Historic brick and carved wood pagoda temple architecture in Kathmandu Durbar Square, Nepal',
   },
   {
-    file: 'studio-console.jpg',
+    file: 'studio-console.webp',
+    w: 960,
+    h: 719,
     title: 'Recording Studio Mixing Console',
     credit: 'VACANT FEVER',
     license: 'CC BY-SA 2.0',
@@ -144,7 +168,10 @@ export default function ImageGallery() {
             <img
               src={`${BASE}assets/images/${item.file}`}
               alt={item.alt}
+              width={item.w}
+              height={item.h}
               loading="lazy"
+              decoding="async"
               style={{ width: '100%', height: 155, objectFit: 'cover' }}
             />
             <div style={{ padding: '10px 12px' }}>
