@@ -1,0 +1,27 @@
+# Source & Citation Manifest
+
+This manifest maps every quantitative dataset, historical claim, scientific statement, and cultural/critical argument in **K-POP: BEYOND MUSIC** to its verified primary source. No fabricated statistics, DOIs, or unverified claims appear in the exhibition or printed essay.
+
+## 1. Verified Quantitative Datasets (`public/data/`)
+
+| Dataset File | Metric(s) & Range | Primary Source & Verification URL | Methodological Notes & Limitations |
+|---|---|---|---|
+| `mcst-music-industry.json` / `.csv` | South Korean music industry sales (2020–2024: 6.06–13.30 trillion KRW); music exports (2020–2024: US$679.63M–US$1,801.45M); 2024 export comparison across 11 cultural sectors | Ministry of Culture, Sports and Tourism (MCST), *Content Industry Statistics* — https://www.mcst.go.kr/english/statistics/statistics.jsp?pType=02 (Accessed 2026-12-12) | Covers the **entire** South Korean music industry (production, distribution, live concerts, agencies, related venues), not K-pop idol acts alone. Game exports (US$8.50B) remain larger than music (US$1.80B). |
+| `ifpi-global-revenues.json` / `.csv` | Global recorded music trade revenues (2019–2025: US$20.2B–US$31.7B); total streaming share (2019: 56.1% to 2025: 69.6%); South Korea rank #7 globally (2023–2025) | IFPI *Global Music Reports* (2020–2026 official press releases) — https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/ | Measures global recorded music trade revenue only (excludes live touring/merchandising). Streaming % omitted (`null`) for 2023–2024 where press releases reported paid-subscription streaming growth separately. |
+| `kf-hallyu-fans.json` / `.csv` | Global Hallyu fan count (2012: 9.26M; 2019: 99.33M; 2020: 104.78M; 2022: 178.83M; 2023: 225.00M across 119 countries & 1,748 clubs); Top 5 countries (Dec 2023) | Korea Foundation (KF) & Ministry of Foreign Affairs, *Analysis of Global Hallyu Status* via Korea.net (`articleId=193943`, `articleId=248349`) & Korea JoongAng Daily (2023-03-22) | Aggregated from fan-club membership counts reported by Korean diplomatic missions; includes overlapping online community memberships and spans K-pop, K-drama, and general Korean culture. |
+| `mcst-hallyu-survey-2026.json` / `.csv` | 2026 Overseas Hallyu Survey (2025 data, n=27,400 across 30 countries): 69.7% favorability; 37.5% negative perception agreement; K-pop #1 first association (17.5%); sector popularity/experience rates; 14.7h/month consumption | MCST & KOFICE, *2026 Overseas Hallyu Survey* (`pSeq=622`, 2026-03-30) & *2024 Overseas Hallyu Survey* (`pSeq=383`, 2024-04-03) | Survey samples **only** respondents aged 15–59 who have already experienced Korean cultural content; results cannot be generalized to entire national populations. |
+| `mcst-inbound-tourism.json` / `.csv` | Inbound foreign visitor arrivals to South Korea (2019: 17.50M; 2020: 2.52M; 2021: 0.97M; 2022: 3.20M; 2023: 11.03M; 2024: 16.37M; 2025: 18.94M; 2026 by Nov 12: 20M+) | MCST Tourism Statistics (`pType=03`) & Korea.net (`articleId=302769`, 2026-11-12) | Encompasses all international arrivals (leisure, business, family, transit). COVID-19 closures and post-pandemic reopening explain the sharp 2020–2024 swing; correlation does not prove K-pop alone caused tourism growth. |
+
+## 2. Verified Scholarly Claims & Epistemic Boundaries
+
+| Topic / Claim | Supporting Verified Citations | Verification Status |
+|---|---|---|
+| Post-1992 structural shift from broadcast ballads/trot to youth-oriented hip-hop/dance hybridity and idol agency production | Shin (2009); Lie (2019); Parc & Kim (2020) | Verified via Crossref DOIs |
+| Rise of *Hallyu 2.0* driven by social media, YouTube, and fan-participatory distribution rather than traditional broadcast alone | Oh & Lee (2013); Jin & Yoon (2016); Lee & Nornes (2015); Jin (2016) | Verified via Crossref DOIs |
+| Soft power and public diplomacy framework, and limits of state-led cultural diplomacy | Nye (2008); Lee (2018) | Verified via Crossref DOIs |
+| Economic effects of K-pop exports and digital transformation of the Korean music industry | Messerlin & Shin (2017); Parc & Kim (2020) | Verified via Crossref DOIs |
+| Melodic simplicity, contour predictability, and song popularity predicting involuntary musical imagery ("earworms") | Jakubowski et al. (2017) (`10.1037/aca0000090`) | Verified — marked *Established Evidence* |
+| Sensorimotor synchronization to rhythmic pulse and interpersonal cooperation during synchronous movement | Repp & Su (2013) (`10.3758/s13423-012-0371-2`); Wiltermuth & Heath (2009) (`10.1111/j.1467-9280.2008.02253.x`) | Verified — marked *Established Evidence*; extrapolation to K-pop fan bonding marked *Scholarly Interpretation* |
+| Embodied participatory fandom through K-pop cover dance and digital platforms | Oh (2022); Saeji (2023); Kim (2020b) | Verified via Crossref DOIs |
+| Critical political economy of idol trainee labor, neoliberal restructuring, and appearance pressures | Kang (2014); Kim (2020a); Elfving-Hwang (2018); Choi (2023) | Verified via Crossref DOIs |
+| South Korea–Nepal bilateral labor/language exchange (EPS-TOPIK G2G framework via HRD Korea & DoFE Nepal) | HRD Korea EPS (`https://www.hrdkorea.or.kr/`, `https://www.eps.go.kr/`) | Verified official institutional framework; student personal reflection left as `[STUDENT TO CONFIRM]` |

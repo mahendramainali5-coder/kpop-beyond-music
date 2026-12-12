@@ -1,0 +1,79 @@
+:root {
+  /* Core Museum Palette */
+  --bg-midnight: #080B14;
+  --bg-obsidian: #0F1424;
+  --bg-surface: #151C32;
+  --bg-glass: rgba(15, 20, 36, 0.78);
+  --bg-glass-strong: rgba(8, 11, 20, 0.92);
+
+  --accent-blue: #438CFF;
+  --accent-blue-soft: rgba(67, 140, 255, 0.16);
+  --accent-purple: #7C5CFF;
+  --accent-purple-soft: rgba(124, 92, 255, 0.16);
+  --accent-teal: #2DD4BF;
+  --accent-amber: #F59E0B;
+  --accent-rose: #FB7185;
+
+  --text-white: #F4F7FF;
+  --text-silver: #B8C2DC;
+  --text-muted: #8894B4;
+
+  --border-subtle: rgba(184, 194, 220, 0.14);
+  --border-strong: rgba(67, 140, 255, 0.38);
+
+  /* Dynamic Player Aura (updated via JS) */
+  --player-aura: #438CFF;
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Layout */
+  --max-width: 1200px;
+  --nav-height: 68px;
+  --player-height: 76px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* Motion */
+  --ease-museum: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Time Machine Era Themes */
+[data-era='pre-1992'] {
+  --era-accent: #D97706;
+  --era-secondary: #92400E;
+  --era-bg: linear-gradient(135deg, rgba(217, 119, 6, 0.14), rgba(8, 11, 20, 0.95));
+}
+[data-era='1992'] {
+  --era-accent: #F97316;
+  --era-secondary: #EF4444;
+  --era-bg: linear-gradient(135deg, rgba(249, 115, 22, 0.16), rgba(8, 11, 20, 0.95));
+}
+[data-era='gen1'] {
+  --era-accent: #38BDF8;
+  --era-secondary: #6366F1;
+  --era-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(8, 11, 20, 0.95));
+}
+[data-era='gen2'] {
+  --era-accent: #EC4899;
+  --era-secondary: #06B6D4;
+  --era-bg: linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(8, 11, 20, 0.95));
+}
+[data-era='gen3'] {
+  --era-accent: #438CFF;
+  --era-secondary: #7C5CFF;
+  --era-bg: linear-gradient(135deg, rgba(67, 140, 255, 0.18), rgba(8, 11, 20, 0.95));
+}
+[data-era='gen4'] {
+  --era-accent: #2DD4BF;
+  --era-secondary: #8B5CF6;
+  --era-bg: linear-gradient(135deg, rgba(45, 212, 191, 0.16), rgba(8, 11, 20, 0.95));
+}
+[data-era='gen5'] {
+  --era-accent: #A5B4FC;
+  --era-secondary: #60A5FA;
+  --era-bg: linear-gradient(135deg, rgba(165, 180, 252, 0.16), rgba(8, 11, 20, 0.95));
+}

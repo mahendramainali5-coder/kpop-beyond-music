@@ -1,0 +1,28 @@
+{
+  "title": "Global Hallyu Fans & Fan Club Distribution (2012–2023)",
+  "source": "Korea Foundation (KF) & Ministry of Foreign Affairs — Analysis of Global Hallyu Status (via Korea.net)",
+  "sourceUrl": "https://www.korea.net/NewsFocus/Society/view?articleId=248349",
+  "accessedDate": "2026-12-12",
+  "methodology": "Aggregated from online and offline Hallyu fan club membership figures compiled through South Korean diplomatic missions across 119 countries (2023 report).",
+  "limitations": "Measures self-reported and online fan club memberships across all Hallyu domains (K-pop, K-drama, culture), not unique individuals; a single fan may belong to multiple online communities.",
+  "annual": [
+    { "year": 2012, "fansMillions": 9.26, "clubs": 757 },
+    { "year": 2019, "fansMillions": 99.33, "clubs": 1799 },
+    { "year": 2020, "fansMillions": 104.78, "clubs": 1835 },
+    { "year": 2022, "fansMillions": 178.83, "clubs": 1684 },
+    { "year": 2023, "fansMillions": 225.00, "clubs": 1748 }
+  ],
+  "topCountries2023": [
+    { "country": "China", "isoNumeric": "156", "fansMillions": 100.8, "note": "Resumed airing K-dramas in 2022" },
+    { "country": "Mexico", "isoNumeric": "484", "fansMillions": 27.8, "note": "Led ~80% YoY growth in the Americas" },
+    { "country": "Thailand", "isoNumeric": "764", "fansMillions": 19.5, "note": "Highest number of individual fan clubs (123)" },
+    { "country": "United States", "isoNumeric": "840", "fansMillions": 16.7, "note": "Major North American fandom hub" },
+    { "country": "Vietnam", "isoNumeric": "704", "fansMillions": 12.1, "note": "Top Southeast Asian market" }
+  ],
+  "highlights2023": {
+    "countriesCovered": 119,
+    "asiaOceaniaSharePct": 66,
+    "americasYoYGrowthPct": 80,
+    "kpopShareOfClubsPct": 68
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Global Recorded Music Trade Revenues (2019–2025)",
+  "source": "International Federation of the Phonographic Industry (IFPI) Global Music Reports (2020–2026)",
+  "sourceUrl": "https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/",
+  "accessedDate": "2026-12-12",
+  "methodology": "Annual IFPI trade revenue tracking across global recorded music territories (streaming, physical, downloads, performance rights, synchronization). South Korea ranked #7 globally in 2023, 2024, and 2025 reports.",
+  "limitations": "Measures recorded music trade revenues (not live touring or merchandising). Total streaming % is included only where explicitly stated in verified IFPI press releases (2023 and 2024 press releases reported subscription streaming metrics separately).",
+  "southKoreaRank": {
+    "2023": 7,
+    "2024": 7,
+    "2025": 7
+  },
+  "annual": [
+    { "year": 2019, "revenueBillionUSD": 20.2, "totalStreamingSharePct": 56.1 },
+    { "year": 2020, "revenueBillionUSD": 21.6, "totalStreamingSharePct": 62.1 },
+    { "year": 2021, "revenueBillionUSD": 25.9, "totalStreamingSharePct": 65.0 },
+    { "year": 2022, "revenueBillionUSD": 26.2, "totalStreamingSharePct": 67.0 },
+    { "year": 2023, "revenueBillionUSD": 28.6, "totalStreamingSharePct": null },
+    { "year": 2024, "revenueBillionUSD": 29.6, "totalStreamingSharePct": null },
+    { "year": 2025, "revenueBillionUSD": 31.7, "totalStreamingSharePct": 69.6 }
+  ]
+}

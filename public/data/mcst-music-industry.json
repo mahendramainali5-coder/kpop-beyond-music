@@ -1,0 +1,28 @@
+{
+  "title": "South Korean Music Industry Revenue & Exports (2020–2024)",
+  "source": "Ministry of Culture, Sports and Tourism (MCST) — Content Industry Statistics",
+  "sourceUrl": "https://www.mcst.go.kr/english/statistics/statistics.jsp?pType=02",
+  "accessedDate": "2026-12-12",
+  "methodology": "Annual Content Industry Survey compiled by MCST and KOCCA covering South Korean music production, distribution, live performance, agency, and related music businesses.",
+  "limitations": "Measures the entire domestic and export South Korean music industry—not K-pop idol groups alone. Export values are reported in thousands of USD; sales are reported in trillions of KRW.",
+  "annual": [
+    { "year": 2020, "salesTrillionKRW": 6.06, "exportsThousandUSD": 679633, "exportsMillionUSD": 679.63 },
+    { "year": 2021, "salesTrillionKRW": 9.37, "exportsThousandUSD": 775274, "exportsMillionUSD": 775.27 },
+    { "year": 2022, "salesTrillionKRW": 11.00, "exportsThousandUSD": 927613, "exportsMillionUSD": 927.61 },
+    { "year": 2023, "salesTrillionKRW": 12.60, "exportsThousandUSD": 1222535, "exportsMillionUSD": 1222.54 },
+    { "year": 2024, "salesTrillionKRW": 13.30, "exportsThousandUSD": 1801449, "exportsMillionUSD": 1801.45 }
+  ],
+  "culturalExports2024": [
+    { "sector": "Game", "exportsThousandUSD": 8503466, "exportsMillionUSD": 8503.47 },
+    { "sector": "Music", "exportsThousandUSD": 1801449, "exportsMillionUSD": 1801.45 },
+    { "sector": "Broadcasting", "exportsThousandUSD": 1251783, "exportsMillionUSD": 1251.78 },
+    { "sector": "Knowledge Information", "exportsThousandUSD": 874430, "exportsMillionUSD": 874.43 },
+    { "sector": "Character", "exportsThousandUSD": 459238, "exportsMillionUSD": 459.24 },
+    { "sector": "Publishing", "exportsThousandUSD": 402167, "exportsMillionUSD": 402.17 },
+    { "sector": "Comics", "exportsThousandUSD": 263471, "exportsMillionUSD": 263.47 },
+    { "sector": "Content Solution", "exportsThousandUSD": 239873, "exportsMillionUSD": 239.87 },
+    { "sector": "Advertising", "exportsThousandUSD": 117825, "exportsMillionUSD": 117.83 },
+    { "sector": "Film", "exportsThousandUSD": 114400, "exportsMillionUSD": 114.40 },
+    { "sector": "Animation", "exportsThousandUSD": 41929, "exportsMillionUSD": 41.93 }
+  ]
+}

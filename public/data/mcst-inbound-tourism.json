@@ -1,0 +1,19 @@
+{
+  "title": "Inbound Foreign Visitor Arrivals to South Korea (2019–2026)",
+  "source": "Ministry of Culture, Sports and Tourism (MCST) Tourism Statistics & Korea.net",
+  "sourceUrl": "https://www.mcst.go.kr/english/statistics/statistics.jsp?pType=03",
+  "secondaryUrl": "https://www.korea.net/NewsFocus/Culture/view?articleId=302769",
+  "accessedDate": "2026-12-12",
+  "methodology": "Annual inbound foreign arrivals tracked by MCST/KTO. 2019, 2025, and Nov 12, 2026 milestone from MCST announcement reported via Korea.net (articleId=302769); 2020–2024 exact thousands from MCST Tourism Statistics table.",
+  "limitations": "Reflects ALL international arrivals (leisure, business, family, transit) and sharp pandemic border closures (2020–2022) followed by post-COVID reopening. Cultural interest cannot be isolated as the sole cause of tourism growth.",
+  "annual": [
+    { "year": "2019", "visitorsMillions": 17.50, "visitorsThousands": 17500, "note": "Pre-pandemic peak" },
+    { "year": "2020", "visitorsMillions": 2.52, "visitorsThousands": 2519, "note": "COVID-19 border restrictions" },
+    { "year": "2021", "visitorsMillions": 0.97, "visitorsThousands": 967, "note": "Pandemic trough" },
+    { "year": "2022", "visitorsMillions": 3.20, "visitorsThousands": 3198, "note": "Initial border reopening" },
+    { "year": "2023", "visitorsMillions": 11.03, "visitorsThousands": 11032, "note": "Post-pandemic rebound" },
+    { "year": "2024", "visitorsMillions": 16.37, "visitorsThousands": 16370, "note": "Recovery to ~94% of 2019" },
+    { "year": "2025", "visitorsMillions": 18.94, "visitorsThousands": 18940, "note": "Surpassed 2019 record" },
+    { "year": "2026*", "visitorsMillions": 20.00, "visitorsThousands": 20000, "note": "Surpassed 20M milestone on Nov 12, 2026 (partial year)" }
+  ]
+}
