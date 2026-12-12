@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>K-POP: BEYOND MUSIC — A4 Cover (Cinematic)</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 210mm;
+      height: 297mm;
+      background: #080B14;
+      color: #F4F7FF;
+      font-family: 'Georgia', serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .cover {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      padding: 24mm 22mm 20mm 22mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 18%, rgba(124, 92, 255, 0.28), transparent 45%),
+        radial-gradient(circle at 18% 42%, rgba(67, 140, 255, 0.28), transparent 52%),
+        linear-gradient(170deg, #080B14 0%, #0D1326 55%, #080B14 100%);
+    }
+    .grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(67, 140, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(67, 140, 255, 0.06) 1px, transparent 1px);
+      background-size: 14mm 14mm;
+      pointer-events: none;
+    }
+    .vinyl-ring {
+      position: absolute;
+      right: -36mm;
+      top: 48mm;
+      width: 132mm;
+      height: 132mm;
+      border-radius: 50%;
+      border: 1.5px solid rgba(67, 140, 255, 0.28);
+      box-shadow:
+        0 0 0 14mm rgba(67, 140, 255, 0.03),
+        0 0 0 28mm rgba(124, 92, 255, 0.03);
+      pointer-events: none;
+    }
+    .top-band {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(184, 194, 220, 0.25);
+      padding-bottom: 6mm;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 9.5pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #93C5FD;
+      font-weight: 600;
+    }
+    .hero-block {
+      position: relative;
+      z-index: 2;
+      margin-top: 8mm;
+    }
+    .accent-bar {
+      width: 24mm;
+      height: 1.6mm;
+      background: linear-gradient(90deg, #438CFF, #7C5CFF);
+      margin-bottom: 8mm;
+    }
+    h1 {
+      font-size: 46pt;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      margin: 0 0 7mm 0;
+      color: #FFFFFF;
+    }
+    .subtitle {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 16pt;
+      line-height: 1.38;
+      color: #C7D2FE;
+      max-width: 145mm;
+      margin: 0 0 12mm 0;
+      font-weight: 400;
+    }
+    .thesis-note {
+      border-left: 2.5px solid #438CFF;
+      padding: 2mm 0 2mm 5mm;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.55;
+      color: #B8C2DC;
+      max-width: 142mm;
+    }
+    .bottom-block {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10mm;
+      border-top: 1px solid rgba(184, 194, 220, 0.22);
+      padding-top: 9mm;
+    }
+    .student-meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .student-meta .label {
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #93C5FD;
+      margin-bottom: 2mm;
+    }
+    .student-meta .name {
+      font-size: 16pt;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 1.5mm;
+    }
+    .student-meta .line {
+      font-size: 10.5pt;
+      color: #D8E0F2;
+    }
+    .qr-card {
+      background: #FFFFFF;
+      color: #080B14;
+      border-radius: 3mm;
+      padding: 4mm;
+      text-align: center;
+      width: 62mm;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      flex-shrink: 0;
+    }
+    .qr-card img {
+      width: 34mm;
+      height: 34mm;
+      display: block;
+      margin: 0 auto 2.5mm auto;
+    }
+    .qr-caption {
+      font-size: 7.8pt;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #080B14;
+      margin-bottom: 1.5mm;
+    }
+    .qr-url {
+      font-family: 'Courier New', monospace;
+      font-size: 6.4pt;
+      color: #1D4ED8;
+      line-height: 1.25;
+    }
+  </style>
+</head>
+<body>
+  <div class="cover">
+    <div class="grid-lines"></div>
+    <div class="vinyl-ring"></div>
+
+    <div class="top-band">
+      <span>Korean Culture — Final Research Project</span>
+      <span>Ulsan College · 2026</span>
+    </div>
+
+    <div class="hero-block">
+      <div class="accent-bar"></div>
+      <h1>K-POP:<br/>BEYOND<br/>MUSIC</h1>
+      <p class="subtitle">How South Korea Turned Music into Global Cultural Power</p>
+      <div class="thesis-note">
+        An interdisciplinary investigation of K-pop&apos;s historical evolution, music production science, verified economic and cultural impact, South Korea–Nepal exchange, and critical industry tensions.
+      </div>
+    </div>
+
+    <div class="bottom-block">
+      <div class="student-meta">
+        <div class="label">Submitted By</div>
+        <div class="name">Mainali Utsab</div>
+        <div class="line">Student ID: 2530108</div>
+        <div class="line">Ulsan College</div>
+        <div class="line">Korean Culture — 2026</div>
+      </div>
+
+      <div class="qr-card">
+        <img src="qr-code.png" alt="QR Code to K-POP: BEYOND MUSIC Interactive Research Exhibition" />
+        <div class="qr-caption">Scan to Explore the Interactive Research Exhibition</div>
+        <div class="qr-url">https://mahendramainali5-coder.github.io/<br/>kpop-beyond-music/</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
