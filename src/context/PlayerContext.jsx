@@ -34,11 +34,19 @@ export function PlayerProvider({ children }) {
   const [volume, setVolume] = useState(75);
   const [isExpanded, setIsExpanded] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
+  const [isLikelyAd, setIsLikelyAd] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
 
   const playerRef = useRef(null);
   const hostIdRef = useRef('yt-exhibition-player-host');
   const pendingTrackRef = useRef(null);
   const isReadyRef = useRef(false);
+  const autoOpenedForAdRef = useRef(false);
+  const showVideoRef = useRef(false);
+
+  useEffect(() => {
+    showVideoRef.current = showVideo;
+  }, [showVideo]);
 
   const currentTrack = TRACKS[currentIndex];
 
@@ -49,7 +57,7 @@ export function PlayerProvider({ children }) {
     }
   }, [currentTrack]);
 
-  // Poll real playback time ONLY while playing
+  // Poll real playback time & detect YouTube pre-roll/mid-roll ads while playing
   useEffect(() => {
     if (!isPlaying) return undefined;
     const timer = setInterval(() => {
@@ -59,15 +67,31 @@ export function PlayerProvider({ children }) {
         const dur = p.getDuration() || 0;
         setCurrentTime(ct);
         if (dur > 0) setDuration(dur);
+
+        const vId = typeof p.getVideoData === 'function' ? p.getVideoData()?.video_id : null;
+        const adDetected = Boolean(
+          (vId && currentTrack?.youtubeId && vId !== currentTrack.youtubeId) ||
+            (dur > 0 && dur <= 65)
+        );
+        setIsLikelyAd(adDetected);
+
+        if (adDetected && !showVideoRef.current) {
+          autoOpenedForAdRef.current = true;
+          setShowVideo(true);
+        } else if (!adDetected && autoOpenedForAdRef.current) {
+          autoOpenedForAdRef.current = false;
+          setShowVideo(false);
+        }
       }
     }, 250);
     return () => clearInterval(timer);
-  }, [isPlaying]);
+  }, [isPlaying, currentTrack]);
 
   const initOrLoad = useCallback(
     async (track, autoplay = true) => {
       setHasInteracted(true);
       setPlayerError(null);
+      setIsLikelyAd(false);
       setIsBuffering(autoplay);
 
       if (playerRef.current && isReadyRef.current) {
@@ -127,6 +151,7 @@ export function PlayerProvider({ children }) {
               } else if (e.data === 0) {
                 setIsPlaying(false);
                 setIsBuffering(false);
+                setIsLikelyAd(false);
                 setCurrentIndex((prev) => {
                   const next = (prev + 1) % TRACKS.length;
                   setTimeout(() => {
@@ -207,7 +232,34 @@ export function PlayerProvider({ children }) {
     setVolume(val);
     if (playerRef.current && isReadyRef.current) {
       playerRef.current.setVolume(val);
+      if (val > 0 && typeof playerRef.current.unMute === 'function') {
+        playerRef.current.unMute();
+        setIsMuted(false);
+      }
     }
+  }, []);
+
+  const toggleMute = useCallback(() => {
+    const p = playerRef.current;
+    if (!p || !isReadyRef.current) return;
+    if (isMuted) {
+      p.unMute?.();
+      p.setVolume?.(volume || 75);
+      setIsMuted(false);
+    } else {
+      p.mute?.();
+      setIsMuted(true);
+    }
+  }, [isMuted, volume]);
+
+  const toggleVideo = useCallback(() => {
+    autoOpenedForAdRef.current = false;
+    setShowVideo((v) => !v);
+  }, []);
+
+  const closeVideo = useCallback(() => {
+    autoOpenedForAdRef.current = false;
+    setShowVideo(false);
   }, []);
 
   return (
@@ -225,9 +277,14 @@ export function PlayerProvider({ children }) {
         volume,
         isExpanded,
         showVideo,
+        isLikelyAd,
+        isMuted,
         hostId: hostIdRef.current,
         setIsExpanded,
         setShowVideo,
+        toggleVideo,
+        closeVideo,
+        toggleMute,
         playTrackById,
         togglePlay,
         nextTrack,

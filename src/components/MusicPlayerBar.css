@@ -245,17 +245,21 @@
   position: fixed;
   bottom: 92px;
   right: 24px;
-  width: min(340px, 88vw);
+  width: min(380px, 92vw);
   background: #080B14;
   border: 1px solid var(--border-strong);
   border-radius: 12px;
   overflow: hidden;
-  z-index: 990;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  z-index: 1050;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78);
+}
+.yt-host-wrapper.is-visible-stage.is-ad-stage {
+  border-color: rgba(245, 158, 11, 0.75);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 28px rgba(245, 158, 11, 0.22);
 }
 .yt-host-wrapper.is-visible-stage iframe {
   width: 100%;
-  height: 192px;
+  height: 214px;
   display: block;
 }
 
@@ -263,10 +267,61 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 10px;
+  gap: 8px;
+  padding: 7px 10px;
   font-size: 0.72rem;
   color: var(--text-silver);
   border-bottom: 1px solid var(--border-subtle);
+  background: rgba(15, 20, 36, 0.96);
+}
+
+.yt-stage-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.yt-stage-mute-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-white);
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+.yt-stage-mute-btn:hover {
+  border-color: var(--accent-blue);
+}
+
+.mini-video-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-silver);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mini-video-btn:hover,
+.mini-video-btn.is-open {
+  border-color: var(--accent-blue);
+  color: var(--text-white);
+  background: rgba(67, 140, 255, 0.16);
+}
+.mini-video-btn.is-ad-alert {
+  border-color: rgba(245, 158, 11, 0.75);
+  background: rgba(245, 158, 11, 0.18);
+  color: #FCD34D;
 }
 
 .icon-btn-sm {

@@ -26,8 +26,9 @@ export default function ExpandedPlayerModal() {
     currentTime,
     duration,
     showVideo,
+    isLikelyAd,
     setIsExpanded,
-    setShowVideo,
+    toggleVideo,
     playTrackById,
     togglePlay,
     nextTrack,
@@ -87,6 +88,23 @@ export default function ExpandedPlayerModal() {
               <p className="font-mono player-bpm">{currentTrack.bpmNote}</p>
             </div>
 
+            {isLikelyAd && (
+              <div
+                role="status"
+                style={{
+                  marginBottom: 12,
+                  padding: '8px 12px',
+                  borderRadius: 10,
+                  border: '1px solid rgba(245, 158, 11, 0.55)',
+                  background: 'rgba(245, 158, 11, 0.12)',
+                  color: '#FCD34D',
+                  fontSize: '0.8rem',
+                }}
+              >
+                YouTube ad playing — click <strong>Skip</strong> in the corner video player or mute briefly.
+              </div>
+            )}
+
             {playerError && (
               <div className="player-error-box" role="alert">
                 {playerError}
@@ -135,7 +153,7 @@ export default function ExpandedPlayerModal() {
               <button
                 type="button"
                 className={`btn btn-sm ${showVideo ? 'btn-primary' : 'btn-secondary'}`}
-                onClick={() => setShowVideo((v) => !v)}
+                onClick={toggleVideo}
               >
                 <Video size={14} /> {showVideo ? 'Hide MV' : 'Show MV'}
               </button>

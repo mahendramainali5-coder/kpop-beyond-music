@@ -5,9 +5,11 @@ import {
   SkipBack,
   SkipForward,
   Volume2,
+  VolumeX,
   Maximize2,
   Minimize2,
   ExternalLink,
+  Video,
   X,
 } from 'lucide-react';
 import { usePlayer } from '../context/PlayerContext';
@@ -32,9 +34,13 @@ export default function MusicPlayerBar() {
     volume,
     isExpanded,
     showVideo,
+    isLikelyAd,
+    isMuted,
     hostId,
     setIsExpanded,
-    setShowVideo,
+    toggleVideo,
+    closeVideo,
+    toggleMute,
     togglePlay,
     nextTrack,
     prevTrack,
@@ -52,18 +58,32 @@ export default function MusicPlayerBar() {
       )}
 
       {/* Single persistent YouTube IFrame container */}
-      <div className={`yt-host-wrapper ${isExpanded && showVideo ? 'is-visible-stage' : 'is-audio-only'}`}>
-        {isExpanded && showVideo && (
+      <div className={`yt-host-wrapper ${showVideo ? 'is-visible-stage' : 'is-audio-only'} ${isLikelyAd ? 'is-ad-stage' : ''}`}>
+        {showVideo && (
           <div className="yt-stage-bar">
-            <span className="font-mono">Official YouTube Embed</span>
-            <button
-              type="button"
-              className="icon-btn-sm"
-              onClick={() => setShowVideo(false)}
-              aria-label="Hide video stage"
-            >
-              <X size={14} />
-            </button>
+            <span className="font-mono" style={{ color: isLikelyAd ? '#FCD34D' : 'var(--text-silver)' }}>
+              {isLikelyAd ? 'Ad playing — click Skip below' : 'YouTube Player (click Skip if ad plays)'}
+            </span>
+            <div className="yt-stage-actions">
+              <button
+                type="button"
+                className="yt-stage-mute-btn"
+                onClick={toggleMute}
+                aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
+                title={isMuted ? 'Unmute audio' : 'Mute ad audio'}
+              >
+                {isMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
+                <span>{isMuted ? 'Unmute' : 'Mute'}</span>
+              </button>
+              <button
+                type="button"
+                className="icon-btn-sm"
+                onClick={closeVideo}
+                aria-label="Hide video stage"
+              >
+                <X size={14} />
+              </button>
+            </div>
           </div>
         )}
         <div id={hostId} />
@@ -143,6 +163,16 @@ export default function MusicPlayerBar() {
                 onChange={(e) => changeVolume(Number(e.target.value))}
               />
             </label>
+            <button
+              type="button"
+              className={`mini-video-btn ${showVideo ? 'is-open' : ''} ${isLikelyAd ? 'is-ad-alert' : ''}`}
+              onClick={toggleVideo}
+              title="Show YouTube video stage to click Skip Ad or watch MV"
+              aria-pressed={showVideo}
+            >
+              <Video size={13} />
+              <span>{isLikelyAd ? 'Skip Ad' : showVideo ? 'Hide Video' : 'Video / Skip'}</span>
+            </button>
             <a
               href={currentTrack.spotifyUrl}
               target="_blank"
