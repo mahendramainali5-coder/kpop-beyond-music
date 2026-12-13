@@ -18,6 +18,7 @@ const DebatePage = lazy(() => import('./pages/DebatePage'));
 const QuizPage = lazy(() => import('./pages/QuizPage'));
 const LibraryPage = lazy(() => import('./pages/LibraryPage'));
 const PresentationPage = lazy(() => import('./pages/PresentationPage'));
+const DocumentaryPage = lazy(() => import('./pages/DocumentaryPage'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -63,6 +64,7 @@ export default function App() {
               <Route path="/quiz" element={<QuizPage />} />
               <Route path="/library" element={<LibraryPage />} />
               <Route path="/present" element={<PresentationPage />} />
+              <Route path="/documentary" element={<DocumentaryPage />} />
               <Route path="*" element={<OpeningPage />} />
             </Routes>
           </Suspense>

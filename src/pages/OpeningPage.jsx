@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronDown, Presentation, BookOpen, Disc3, Sliders } from 'lucide-react';
+import { ArrowRight, ChevronDown, Presentation, BookOpen, Disc3, Sliders, Film } from 'lucide-react';
 import { CHAPTERS } from '../data/chapters';
 import DocumentaryIntro from '../components/DocumentaryIntro';
 import Cite from '../components/Cite';
@@ -96,6 +96,9 @@ export default function OpeningPage() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 34 }}>
             <Link to="/evolution" className="btn btn-primary">
               Begin the Exhibition <ArrowRight size={17} />
+            </Link>
+            <Link to="/documentary" className="btn btn-secondary" style={{ borderColor: 'var(--border-strong)' }}>
+              <Film size={16} /> Watch 2:40 Documentary Film
             </Link>
             <Link to="/present" className="btn btn-secondary">
               <Presentation size={16} /> Presentation Mode

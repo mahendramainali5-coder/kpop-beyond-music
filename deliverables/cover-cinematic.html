@@ -110,13 +110,15 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 10mm;
+      gap: 7mm;
       border-top: 1px solid rgba(184, 194, 220, 0.22);
       padding-top: 9mm;
     }
     .student-meta {
       font-family: 'Helvetica Neue', Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.58;
+      flex: 1;
+      min-width: 58mm;
     }
     .student-meta .label {
       font-size: 8.5pt;
@@ -132,38 +134,44 @@
       margin-bottom: 1.5mm;
     }
     .student-meta .line {
-      font-size: 10.5pt;
+      font-size: 10.2pt;
       color: #D8E0F2;
+    }
+    .qr-pair {
+      display: flex;
+      gap: 4mm;
+      flex-shrink: 0;
     }
     .qr-card {
       background: #FFFFFF;
       color: #080B14;
       border-radius: 3mm;
-      padding: 4mm;
+      padding: 3.4mm;
       text-align: center;
-      width: 62mm;
+      width: 46mm;
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
       font-family: 'Helvetica Neue', Arial, sans-serif;
       flex-shrink: 0;
     }
     .qr-card img {
-      width: 34mm;
-      height: 34mm;
+      width: 28mm;
+      height: 28mm;
       display: block;
-      margin: 0 auto 2.5mm auto;
+      margin: 0 auto 2mm auto;
     }
     .qr-caption {
-      font-size: 7.8pt;
+      font-size: 7.4pt;
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.24;
       color: #080B14;
-      margin-bottom: 1.5mm;
+      margin-bottom: 1.2mm;
     }
     .qr-url {
       font-family: 'Courier New', monospace;
-      font-size: 6.4pt;
+      font-size: 5.8pt;
       color: #1D4ED8;
       line-height: 1.25;
+      word-break: break-all;
     }
   </style>
 </head>
@@ -195,10 +203,17 @@
         <div class="line">Korean Culture — 2026</div>
       </div>
 
-      <div class="qr-card">
-        <img src="qr-code.png" alt="QR Code to K-POP: BEYOND MUSIC Interactive Research Exhibition" />
-        <div class="qr-caption">Scan to Explore the Interactive Research Exhibition</div>
-        <div class="qr-url">https://mahendramainali5-coder.github.io/<br/>kpop-beyond-music/</div>
+      <div class="qr-pair">
+        <div class="qr-card">
+          <img src="qr-code.png" alt="QR Code to K-POP: BEYOND MUSIC Interactive Research Exhibition" />
+          <div class="qr-caption">Interactive Website</div>
+          <div class="qr-url">mahendramainali5-coder.<br/>github.io/kpop-beyond-music/</div>
+        </div>
+        <div class="qr-card">
+          <img src="qr-video.png" alt="QR Code to K-POP: BEYOND MUSIC 2:40 Documentary Film" />
+          <div class="qr-caption">2:40 Documentary Film</div>
+          <div class="qr-url" style="color: #6D28D9;">.../kpop-beyond-music/<br/>#/documentary</div>
+        </div>
       </div>
     </div>
   </div>
